@@ -1,5 +1,6 @@
 # Docker
 Een platform waarmee je containers op een simpele manier kan rennen van je computer, images kunt gebruiken om containers aan te maken, en dockerfiles gebruiken om nieuwe images mee te maken. Het zorgt ervoor dat je programma's in de exact zelfde omgeving kan rennen, zelfs op andere computers met een verschillend OS.
+
 ## Dockerfile
 Een dockerfile is een lijst van instructies om een image op te bouwen. Het bevat bijvoorbeeld welke filesysteem je image gebruikt, operaties om documenten te kopiëren naar het image, welk programma je er in zal rennen, dependencies die het zal nodig hebben en welke poorten je container zal openen naar je computer.
 ## Image
@@ -9,3 +10,5 @@ Een geïsoleerde omgeving om het programma te rennen. Je kunt nog steeds gebruik
 
 ***
 # Installatie van Docker Desktop
+Op [Docker.com](https://docker.com/) kies je de juiste versie van de installatieprogramma
+![Een screenshot van de docker website, met een lijst van verschillende versies om te kunnen installeren](<img width="409" height="358" alt="firefox_26_05_31_1780233112_1y03z8nOL9" src="https://github.com/user-attachments/assets/463397de-ffb1-4182-8db0-8c6d5e5045d6" />)
