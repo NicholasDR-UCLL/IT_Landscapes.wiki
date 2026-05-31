@@ -34,21 +34,81 @@ Een account aanmaken is volledig optioneel.
 
 ***
 # Basiscommando's
-Docker heeft zelf een tutorial pagina, die je start door een docker commando uit te voeren in je terminal:
 ## Docker run
+Een commando om een container te maken en rennen door gebruik van een image.
+
+Docker heeft zelf een tutorial pagina, die je start door een docker commando uit te voeren in je terminal:
+
 `docker run -d -p 80:80 docker/getting-started`
 
 `docker` Is de standaardcommando die je gebruikt voor alle operaties die te doen hebben met docker
 
-`run` Maakt een container aan en start het op, je moet een image geven om te rennen
+`run` Maakt een container aan en start het op, je moet een image.
 
-`-d` Detached mode, oftewel de applicatie rent in de achtergrond. Je kunt dus nog steeds commando's in de terminal sturen.
+`-d` Detached mode flag. De applicatie werkt in de achtergrond. Je kunt dus nog steeds commando's in de terminal sturen.
 
-`-p 80:80` Zorgt ervoor dat de programma in de container bereikbaar is door de poort in localhost. Poort 80 binnen de container is bereikbaar op poort 80 van je computer.
-Je kan commando's van één karakter lang combineren, dus `-dp` werkt ook.
+`-p 80:80` Port flag. Zorgt ervoor dat de programma in de container bereikbaar is door de poort in localhost. Poort 80 binnen de container is bereikbaar op poort 80 van je computer.
+Je kan flags van één karakter lang combineren, dus `-dp` werkt ook.
 
 `docker/getting-started` De image die je wilt aanmaken en rennen. Als je de image niet al hebt gedownload, zal docker proberen de image proberen op te zoeken.
 
 Alles samen, we maken een container aan van image `docker/getting-started`, starten het op in de achtergrond, en kunnen het bekijken door [de localhost](http://localhost/tutorial/) op poort 80 (dus http://localhost:80)
 
+<img width="731" height="47" alt="Image" src="https://github.com/user-attachments/assets/f80d554d-6b08-47a1-abd0-13a33ae3aa47" />
+
 ## Docker build
+Een commando om een image aan te maken met een Dockerfile.
+
+`docker build -t getting-started .`
+
+`build` Maakt een image aan, je hebt een Dockerfile nodig.
+
+`-t` De tag flag. Je kan een tag geven aan de image, oftewel de naam die je gebruikt om je container te bouwen met een `docker run` commando.
+
+`getting-started` Naam van de image, hoort bij de `-t` flag.
+
+De `.` geeft weer dat je Dockerfile bestaat in je huidige directory waarin je staat.
+
+<img width="330" height="445" alt="Image" src="https://github.com/user-attachments/assets/10f483a4-123b-4ba2-906d-7e9ac0ab3b8b" />
+
+<img alt="Image" src="https://github.com/user-attachments/assets/d928835a-ba8d-4cb6-9ad2-b3a38059c769" />
+
+<img width="718" height="38" alt="Image" src="https://github.com/user-attachments/assets/b4167695-0304-4733-a666-f44385c3e8f6" />
+
+## Container stoppen/verwijderen
+`docker ps`/`docker container ls` Eerst gebruiken om de werkende containers te lijsten. Hier vind je het container ID.
+
+`docker stop <container ID>` De container wordt stopgezet, en niet verwijderd.
+(Vervang <container ID> met je gekozen container's ID van de vorige commando)
+
+`docker rm <container ID>` De container wordt verwijderd. 
+Normaal gezien kun je alleen een container verwijderen als het niet actief is, maar met `docker rm -f <container ID>` kun je met de force (-f) flag het in één commando uitvoeren.
+
+## Image uploaden en delen
+Om een image bruikbaar te maken met andere Docker gebruikers over de internet, kun je je image uploaden naar Docker Hub. Je moet een account en een publieke repository hebben om een image te uploaden. 
+
+Je zal ook moeten inloggen op Docker Desktop. Je kunt het door de desktop applicatie of door `docker login -u <your username>` (vervang <your username> met je gebruikersnaam op Docker Hub)
+
+`docker image ls`/`docker images` Weergeeft een lijst van al de images die je hebt en kunt uploaden.
+
+`docker tag <image name> <your username>/<image name>` Je selecteert je container, en voegt je eigen gebruikersnaam ervoor toe. Dit zet een tag op je image, dat het mogelijk maakt om het te uploaden naar Docker Hub
+
+`docker push <image name>` Dit uploadt je image naar Docker Hub, het naam van de image zou iets zoals `docker push qberbear/getting-started` kunnen uitzien nu dat het een tag heeft.
+
+<img width="405" height="183" alt="Image" src="https://github.com/user-attachments/assets/a58573e0-3a6d-4c94-9937-09b6e8e98853" />
+
+## Docker exec
+Je kunt door Docker desktop een terminal openen van binnen de container, maar je kan het ook nog steeds door je eigen computer's terminal.
+
+`docker exec <je commando>` Je gebruikt commando's van binnen de filesystem van je container, simpel.
+
+## Docker volume
+Om data te behouden tussen containers die je aanmaakt, die alle data die niet van de image komt vergeten op verwijdering, kun je een volume aanmaken en verbinden met een container op aanmaak ervan.
+
+`docker volume create todo-db` Maakt een volume aan. Dit blijft ongeacht of er een container aan verbonden is of niet. De `todo-db` is de naam van de volume.
+
+`docker run -dp 3000:3000 -v todo-db:/etc/todos getting-started` De vroegere `docker run` commando, maar heeft nu een volume flag (-v), waarbij de `todo-db` linkt met de `/etc/todos` folder van de container's filesysteem. 
+
+<img width="645" height="38" alt="Docker_Desktop_26_05_31_1780260968_cj83agmfLv" src="https://github.com/user-attachments/assets/5f6ecb07-f6a8-48b0-86da-cdede88300f2" />
+
+Enige veranderingen binnen de gelinkte folder in de container worden opgeslagen naar de volume, en andere containers ook verbonden aan de volume zullen de verandering kopiëren.
