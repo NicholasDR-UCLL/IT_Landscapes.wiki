@@ -97,6 +97,8 @@ Je zal ook moeten inloggen op Docker Desktop. Je kunt het door de desktop applic
 
 <img width="405" height="183" alt="Image" src="https://github.com/user-attachments/assets/a58573e0-3a6d-4c94-9937-09b6e8e98853" />
 
+Als je `docker run qberbear/getting-started` nu zou gebruiken, zal je computer het waarschijnlijk nog niet beschikbaar. Docker zal dan automatisch zoeken naar de image door Docker Hub.
+
 ## Docker exec
 Je kunt door Docker desktop een terminal openen van binnen de container, maar je kan het ook nog steeds door je eigen computer's terminal.
 
@@ -112,3 +114,10 @@ Om data te behouden tussen containers die je aanmaakt, die alle data die niet va
 <img width="645" height="38" alt="Docker_Desktop_26_05_31_1780260968_cj83agmfLv" src="https://github.com/user-attachments/assets/5f6ecb07-f6a8-48b0-86da-cdede88300f2" />
 
 Enige veranderingen binnen de gelinkte folder in de container worden opgeslagen naar de volume, en andere containers ook verbonden aan de volume zullen de verandering kopiëren.
+
+# Wat is een Dockerfile
+Een dockerfile is een lijst van instructies die je doorgeeft aan docker om je image aan te maken. Elke stap in de dockerfile maakt een laag aan voor je image, dus is een image eigenlijk een combinatie van alle aanpassingen en veranderingen aan de filesysteem erbinnen. 
+
+<img width="400" alt="Notepad_26_05_31_1780261270_iTyRiLob8K" src="https://github.com/user-attachments/assets/e4e0a10e-dc48-4736-9acf-1657c24e4141" />
+
+Met deze dockerfile, beginnen we met een populaire image van NodeJS, zetten we de werkende directory van de applicatie als de /app waarin de dockerfile zit, kopieren we alle documenten binnen de werkende directory naar de werkende directory van de image, doet het de nodige installatie van node.js dependencies, en rent dan de hooftpagina door een node.js commando, waarmee je pagina al wordt geladen wanneer je de container opstart zonder het manueel te moeten activeren.
