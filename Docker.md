@@ -11,5 +11,5 @@ Een geïsoleerde omgeving om het programma te rennen. Je kunt nog steeds gebruik
 ***
 # Installatie van Docker Desktop
 Op [Docker.com](https://docker.com/) kies je de juiste versie van de installatieprogramma
-![Een screenshot van de docker website, met een lijst van verschillende versies om te kunnen installeren]( /img/downloadoptions.png)
-<img src="/img/downloadoptions.png" width="400" alt="Een screenshot van de docker website, met een lijst van verschillende versies om te kunnen installeren">
+
+<img width="409" height="358" alt="Image" src="https://github.com/user-attachments/assets/ddad5252-42f2-4b6e-9af5-36bdeb07c566" />
