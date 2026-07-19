@@ -138,3 +138,7 @@ CMD ["node", "src/index.js"]
 `RUN yarn install --production` Installeert de nodige dependencies voor node.js.
 
 `CMD ["node", "src/index.js"]` Zet de commando basis commando om te gebruiken elke keer we een container starten van de image die van dit dockerfile zal komen. Het start de pagina op door de node commando, waardoor je container altijd start met je pagina al beschikbaar.
+
+# Docker compose
+
+...
