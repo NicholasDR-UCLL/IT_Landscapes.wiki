@@ -42,9 +42,9 @@ Docker heeft zelf een tutorial pagina, die je start door een docker commando uit
 
 `docker run -d -p 80:80 docker/getting-started`
 
-`docker` Is de standaardcommando die je gebruikt voor alle operaties die te doen hebben met docker
+`docker` Is de standaardcommando die je gebruikt voor alle operaties die te doen hebben met docker.
 
-`run` Maakt een container aan en start het op, je moet een image.
+`run` Maakt een container aan en start het op, je moet ook een image doorgeven.
 
 `-d` Detached mode flag. De applicatie werkt in de achtergrond. Je kunt dus nog steeds commando's in de terminal sturen.
 
@@ -62,13 +62,13 @@ Een commando om een image aan te maken met een Dockerfile.
 
 `docker build -t getting-started .`
 
-`build` Maakt een image aan, je hebt een Dockerfile nodig.
+`build` Maakt een image aan, je moet ook een Dockerfile doorgeven.
 
 `-t` De tag flag. Je kan een tag geven aan de image, oftewel de naam die je gebruikt om je container te bouwen met een `docker run` commando.
 
 `getting-started` Naam van de image, hoort bij de `-t` flag.
 
-De `.` geeft weer dat je Dockerfile bestaat in je huidige directory waarin je staat.
+De `.` geeft weer dat je Dockerfile bestaat in je huidige directory waarin je werkt.
 
 <img width="330" height="445" alt="Image" src="https://github.com/user-attachments/assets/10f483a4-123b-4ba2-906d-7e9ac0ab3b8b" />
 
@@ -117,8 +117,24 @@ Om data te behouden tussen containers die je aanmaakt, die alle data die niet va
 Enige veranderingen binnen de gelinkte folder in de container worden opgeslagen naar de volume, en andere containers ook verbonden aan de volume zullen de verandering kopiëren.
 
 # Wat is een Dockerfile
-Een dockerfile is een lijst van instructies die je doorgeeft aan docker om je image aan te maken. Elke stap in de dockerfile maakt een laag aan voor je image, dus is een image eigenlijk een combinatie van alle aanpassingen en veranderingen aan de filesysteem erbinnen. 
+Een dockerfile is een lijst van instructies die je doorgeeft aan docker om je image aan te maken. Elke stap in de dockerfile maakt een laag aan voor je image, dus is een image eigenlijk een combinatie van alle aanpassingen en veranderingen aan de filesysteem erbinnen. Daarna kan je je image gebruiken om containers te maken, dus door een dockerfile hoef je niet manueel elke image zelf aan te maken als er enige aanpassingen moeten gebeuren.
 
-<img width="400" alt="Notepad_26_05_31_1780261270_iTyRiLob8K" src="https://github.com/user-attachments/assets/e4e0a10e-dc48-4736-9acf-1657c24e4141" />
+De dockerfile van de voorbeeld app bestaat waar we vroeger in de wiki `docker build` gebruikten, en heeft er binnen dit:
 
-Met deze dockerfile, beginnen we met een populaire image van NodeJS, zetten we de werkende directory van de applicatie als de /app waarin de dockerfile zit, kopieren we alle documenten binnen de werkende directory naar de werkende directory van de image, doet het de nodige installatie van node.js dependencies, en rent dan de hooftpagina door een node.js commando, waarmee je pagina al wordt geladen wanneer je de container opstart zonder het manueel te moeten activeren.
+```
+FROM node:24
+WORKDIR /app
+COPY . .
+RUN yarn install --production
+CMD ["node", "src/index.js"]
+```
+
+`FROM node:24` Begint van een populaire image van NodeJS, als je het niet al had gedownload op je computer zal het zo doen voor de commando's worden uitgevoerd.
+
+`WORKDIR /app` Verandert de werkende directory naar /app binnen de image voor enige nakomende commando's.
+
+`COPY . .` Kopieert alle documenten van de werkende directory waar je de `docker build` uitvoert naar het werkende directory van de image.
+
+`RUN yarn install --production` Installeert de nodige dependencies voor node.js.
+
+`CMD ["node", "src/index.js"]` Zet de commando basis commando om te gebruiken elke keer we een container starten van de image die van dit dockerfile zal komen. Het start de pagina op door de node commando, waardoor je container altijd start met je pagina al beschikbaar.
