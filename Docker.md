@@ -141,4 +141,4 @@ CMD ["node", "src/index.js"]
 
 # Docker compose
 
-...
+Docker compose is een tool om meerdere containers te definiëren in een bundel.
