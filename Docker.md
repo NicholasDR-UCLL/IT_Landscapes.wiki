@@ -49,6 +49,7 @@ Docker heeft zelf een tutorial pagina, die je start door een docker commando uit
 `-d` Detached mode flag. De applicatie werkt in de achtergrond. Je kunt dus nog steeds commando's in de terminal sturen.
 
 `-p 80:80` Port flag. Zorgt ervoor dat de programma in de container bereikbaar is door de poort in localhost. Poort 80 binnen de container is bereikbaar op poort 80 van je computer.
+
 Je kan flags van één karakter lang combineren, dus `-dp` werkt ook.
 
 `docker/getting-started` De image die je wilt aanmaken en rennen. Als je de image niet al hebt gedownload, zal docker proberen de image proberen op te zoeken.
@@ -143,6 +144,8 @@ CMD ["node", "src/index.js"]
 
 Docker compose is een tool om meerdere containers en volumes te definiëren in een bundel, waarmee je een volledige app van meerdere functies kunt opbouwen met de `docker compose up` commando (`-d` toevoegen om het in de achtergrond te laten werken is ook mogelijk hier). Je gebruikt deze commando binnen de directory waarin je de document kunt vinden.
 
+### De docker-compose.yaml document
+
 Als je de docker tutorial hebt gevolgd, heb je dit als je docker-compose.yaml document:
 
 ```
@@ -174,4 +177,84 @@ volumes:
 ```
 Je app is gemaakt uit `services` waarmee je je containers definieert en `volumes` waarin je je data opslaat en kunt delen tussen apps.
 
-Binnen je `services` zijn de twee containers, de `app` zelf, en de `mysql` programma als je backend.
+Binnen je `services` zijn de twee containers, de `app` zelf, en de `mysql` programma als het back-end.
+
+### De app (frontend)
+
+Binnen de `app` staan commando's die gekopieerd waren van een commando om manueel de app op te starten:
+
+```
+docker run -dp 3000:3000 
+  -w /app -v "$(pwd):/app" 
+  --network todo-app 
+  -e MYSQL_HOST=mysql 
+  -e MYSQL_USER=root 
+  -e MYSQL_PASSWORD=secret 
+  -e MYSQL_DB=todos 
+  node:18-alpine 
+  sh -c "yarn install && yarn run dev"
+```
+
+`docker run -dp 3000:3000` --> `ports: - 3000:3000` - container opstarten en verbinden met de localhost op poort 3000
+
+`-w /app` --> `working_dir: /app` - zet de container in de /app directory
+
+`-v "$(pwd):/app"` --> `volumes: - ./:/app` - geeft toegang aan de container naar de volume die als databank werkt voor het app
+
+`--network todo-app` --> niet nodig - alle containers binnen een compose worden automatisch in een gedeelde netwerk gezet (de commando in de terminal maakt een netwerk genoemd `todo-app` aan als het nog niet bestaat, als je een andere container opstart en hetzelfde commando geeft delen ze deze netwerk)
+
+```
+-e MYSQL_HOST=mysql 
+-e MYSQL_USER=root 
+-e MYSQL_PASSWORD=secret 
+-e MYSQL_DB=todos
+```
+
+
+-->
+
+
+```
+environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: secret
+      MYSQL_DB: todos
+```
+
+We geven de container de nodige informatie om in te loggen aan de `mysql` container:
+
+`MYSQL_HOST: mysql` de naam van de container van het MySQL server
+
+`MYSQL_USER: root MYSQL_PASSWORD: secret` gebruikersnaam en paswoord om in te loggen
+
+`MYSQL_DB: todos` welk databank te gebruiken
+
+`node:18-alpine` --> `image: node:18-alpine` - image om te gebruiken voor de container
+
+`sh -c "yarn install && yarn run dev"` --> `command: sh -c "yarn install && yarn run dev"` - opent een `sh`ell, rent `yarn install` om alle nodige dependencies te installeren (gespecificeerd in de package.json), en rent `yarn run dev` daarna om nodemon te starten (die de pagina opstart in node) (ook een commando gespecificeerd in de package.json)
+
+### MySQL (backend)
+
+De `mysql` container had ook commando's gekopieerd:
+
+```
+docker run -d 
+    --network todo-app --network-alias mysql 
+    -v todo-mysql-data:/var/lib/mysql 
+    -e MYSQL_ROOT_PASSWORD=secret 
+    -e MYSQL_DATABASE=todos 
+    mysql:8.0
+```
+
+-->
+
+```
+mysql:
+    image: mysql:8.0
+    volumes:
+      - todo-mysql-data:/var/lib/mysql
+    environment: 
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: todos
+```
