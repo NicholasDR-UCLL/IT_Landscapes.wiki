@@ -230,7 +230,7 @@ We geven de container de nodige informatie om in te loggen aan de `mysql` contai
 
 `MYSQL_DB: todos` welk databank te gebruiken
 
-`node:18-alpine` --> `image: node:18-alpine` - image om te gebruiken voor de container
+`node:18-alpine` --> `image: node:18-alpine` - image om te gebruiken voor de frontend container
 
 `sh -c "yarn install && yarn run dev"` --> `command: sh -c "yarn install && yarn run dev"` - opent een `sh`ell, rent `yarn install` om alle nodige dependencies te installeren (gespecificeerd in de package.json), en rent `yarn run dev` daarna om nodemon te starten (die de pagina opstart in node) (ook een commando gespecificeerd in de package.json)
 
@@ -258,3 +258,32 @@ mysql:
       MYSQL_ROOT_PASSWORD: secret
       MYSQL_DATABASE: todos
 ```
+
+`docker run -d` --> niet nodig - alle containers in de services worden opgestart in de achtergrond, de vorige container had alleen een poort open zodat we het konden gebruiken op localhost
+
+`--network todo-app` --> niet nodig - zie dezelfde commando in de frontend app container
+
+`--network-alias mysql` --> niet nodig - dit werd alleen gebruikt zodat het makkelijker was voor de frontend om met de backend te verbinden door de IP op te zoeken door de alias
+
+`-v todo-mysql-data:/var/lib/mysql` --> `volumes: - todo-mysql-data:/var/lib/mysql` - verbinding aan de volume databank buiten de container, enige verandering aan de data binnen de container wordt automatisch gereflecteerd bij de volume, dit gaat ook in het omgekeerde richting, gezien meerdere containers aanpassingen aan één volume kunnen doen
+
+```
+-e MYSQL_ROOT_PASSWORD=secret 
+-e MYSQL_DATABASE=todos
+```
+
+-->
+
+```
+environment: 
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: todos
+```
+
+variabelen om de databank te initialiseren, zoals paswoord om in te loggen als root gebruiker en welke databank we aanmaken in de container
+
+`mysql:8.0` --> `image: mysql:8.0` - image om te gebruiken voor de backend container
+
+### volume (externe data(bank) voor containers)
+
+manueel aanmaken of aanmaken door container --> `volumes: todo-mysql-data:` 
