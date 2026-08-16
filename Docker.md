@@ -11,7 +11,7 @@ Een geïsoleerde omgeving om het programma te rennen. Je kunt nog steeds gebruik
 
 ***
 # Installatie van Docker Desktop
-Op [Docker.com](https://docker.com/) kies je de juiste versie van de installatieprogramma
+Op [Docker.com](https://docker.com/) kies je de juiste versie van de installatieprogramma.
 
 <img width="409" height="358" alt="een lijst van kiesbare installatieversies" src="https://github.com/user-attachments/assets/ddad5252-42f2-4b6e-9af5-36bdeb07c566" />
 
@@ -195,13 +195,13 @@ docker run -dp 3000:3000
   sh -c "yarn install && yarn run dev"
 ```
 
-`docker run -dp 3000:3000` --> `ports: - 3000:3000` - container opstarten en verbinden met de localhost op poort 3000
+`docker run -dp 3000:3000` --> `ports: - 3000:3000` - Container opstarten en verbinden met de localhost op poort 3000.
 
-`-w /app` --> `working_dir: /app` - zet de container in de /app directory
+`-w /app` --> `working_dir: /app` - Zet de container in de /app directory.
 
-`-v "$(pwd):/app"` --> `volumes: - ./:/app` - geeft toegang aan de container naar de volume die als databank werkt voor het app
+`-v "$(pwd):/app"` --> `volumes: - ./:/app` - Geeft toegang aan de container naar de volume die als databank werkt voor het app.
 
-`--network todo-app` --> niet nodig - alle containers binnen een compose worden automatisch in een gedeelde netwerk gezet (de commando in de terminal maakt een netwerk genoemd `todo-app` aan als het nog niet bestaat, als je een andere container opstart en hetzelfde commando geeft delen ze deze netwerk)
+`--network todo-app` --> niet nodig - Alle containers binnen een compose worden automatisch in een gedeelde netwerk gezet. De commando in de terminal maakt een netwerk genoemd `todo-app` aan als het nog niet bestaat, als je een andere container opstart en hetzelfde commando geeft delen ze deze netwerk.
 
 ```
 -e MYSQL_HOST=mysql 
@@ -224,15 +224,17 @@ environment:
 
 We geven de container de nodige informatie om in te loggen aan de `mysql` container:
 
-`MYSQL_HOST: mysql` de naam van de container van het MySQL server
+`MYSQL_HOST: mysql` De naam van de container van het MySQL server
 
-`MYSQL_USER: root MYSQL_PASSWORD: secret` gebruikersnaam en paswoord om in te loggen
+`MYSQL_USER: root MYSQL_PASSWORD: secret` Gebruikersnaam en paswoord om in te loggen
 
-`MYSQL_DB: todos` welk databank te gebruiken
+`MYSQL_DB: todos` Welk databank te gebruiken
 
-`node:18-alpine` --> `image: node:18-alpine` - image om te gebruiken voor de frontend container
+Om van een terminal-commando om te zetten naar de docker-compose document hoef je alleen maar de `-e` flag commando's in een `environment` te zetten.
 
-`sh -c "yarn install && yarn run dev"` --> `command: sh -c "yarn install && yarn run dev"` - opent een `sh`ell, rent `yarn install` om alle nodige dependencies te installeren (gespecificeerd in de package.json), en rent `yarn run dev` daarna om nodemon te starten (die de pagina opstart in node) (ook een commando gespecificeerd in de package.json)
+`node:18-alpine` --> `image: node:18-alpine` - Image om te gebruiken voor de frontend container
+
+`sh -c "yarn install && yarn run dev"` --> `command: sh -c "yarn install && yarn run dev"` - Opent een `sh`ell, rent `yarn install` om alle nodige dependencies te installeren (gespecificeerd in de package.json), en rent `yarn run dev` daarna om nodemon te starten (die de pagina opstart in node) (ook een commando gespecificeerd in de package.json)
 
 ### MySQL (backend)
 
@@ -259,13 +261,13 @@ mysql:
       MYSQL_DATABASE: todos
 ```
 
-`docker run -d` --> niet nodig - alle containers in de services worden opgestart in de achtergrond, de vorige container had alleen een poort open zodat we het konden gebruiken op localhost
+`docker run -d` --> niet nodig - Alle containers in de services worden opgestart in de achtergrond, de vorige container had alleen een poort open zodat we het konden gebruiken op localhost
 
-`--network todo-app` --> niet nodig - zie dezelfde commando in de frontend app container
+`--network todo-app` --> niet nodig - Zie dezelfde commando in de frontend app container
 
-`--network-alias mysql` --> niet nodig - dit werd alleen gebruikt zodat het makkelijker was voor de frontend om met de backend te verbinden door de IP op te zoeken door de alias
+`--network-alias mysql` --> niet nodig - Dit werd alleen gebruikt zodat het makkelijker was voor de frontend om met de backend te verbinden door de IP op te zoeken door de alias
 
-`-v todo-mysql-data:/var/lib/mysql` --> `volumes: - todo-mysql-data:/var/lib/mysql` - verbinding aan de volume databank buiten de container, enige verandering aan de data binnen de container wordt automatisch gereflecteerd bij de volume, dit gaat ook in het omgekeerde richting, gezien meerdere containers aanpassingen aan één volume kunnen doen
+`-v todo-mysql-data:/var/lib/mysql` --> `volumes: - todo-mysql-data:/var/lib/mysql` - Verbinding aan de volume databank buiten de container, enige verandering aan de data binnen de container wordt automatisch gereflecteerd bij de volume. Dit werkt in beide richtingen, gezien meerdere containers aanpassingen aan één volume kunnen doen.
 
 ```
 -e MYSQL_ROOT_PASSWORD=secret 
@@ -280,9 +282,9 @@ environment:
       MYSQL_DATABASE: todos
 ```
 
-variabelen om de databank te initialiseren, zoals paswoord om in te loggen als root gebruiker en welke databank we aanmaken in de container
+Variabelen om de databank te initialiseren, zoals paswoord om in te loggen als root gebruiker en welke databank we aanmaken in de container
 
-`mysql:8.0` --> `image: mysql:8.0` - image om te gebruiken voor de backend container
+`mysql:8.0` --> `image: mysql:8.0` - Image om te gebruiken voor de backend container
 
 ### volume (externe data(bank) voor containers)
 
