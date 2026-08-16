@@ -144,6 +144,8 @@ CMD ["node", "src/index.js"]
 
 Docker compose is een tool om meerdere containers en volumes te definiëren in een bundel, waarmee je een volledige app van meerdere functies kunt opbouwen met de `docker compose up` commando (`-d` toevoegen om het in de achtergrond te laten werken is ook mogelijk hier). Je gebruikt deze commando binnen de directory waarin je de document kunt vinden.
 
+## Voorbeeld
+
 ### De docker-compose.yaml document
 
 Als je de docker tutorial hebt gevolgd, heb je dit als je docker-compose.yaml document:
